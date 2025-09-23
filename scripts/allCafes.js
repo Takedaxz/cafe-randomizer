@@ -515,6 +515,15 @@ const publicCafes = [
     image: 'assets/pub55.jpg',
     openingHours: '09:00 - 18:00'
   },
+  {
+    id: 'pub56',
+    name: 'TrueCoffee Emquartier',
+    location: 'https://maps.app.goo.gl/MzDkNzecqVGDTbpW9',
+    rating: 3,
+    amenities: ['wifi','power','toilet','ac','windows'],
+    image: 'assets/pub56.jpg',
+    openingHours: '10:00 - 20:00'
+  },
 ];
 
 // Utility: Use UIController's methods for consistent card rendering
