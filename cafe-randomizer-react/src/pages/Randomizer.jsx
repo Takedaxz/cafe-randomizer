@@ -4,20 +4,21 @@ import { useCafe } from '../context/CafeContext';
 import CafeList from '../components/CafeList';
 import CafeFormModal from '../components/CafeFormModal';
 import { AMENITIES_MAP } from '../utils/amenities';
-import { MapPin, Star } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+import { isCafeOpenNow, toMapUrl } from '../utils/cafeUtils';
 
 const Randomizer = () => {
-    const { cafes, addToHistory } = useCafe();
+    const { cafes, addToHistory, updateLastVisited } = useCafe();
     const [result, setResult] = useState(null);
     const [isShuffling, setIsShuffling] = useState(false);
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingCafe, setEditingCafe] = useState(null);
 
     const handleShuffle = () => {
-        const eligibleCafes = cafes.filter(c => !c.isExcluded);
+        const eligibleCafes = cafes.filter(c => !c.isExcluded && isCafeOpenNow(c.openingHours));
 
         if (eligibleCafes.length === 0) {
-            alert("No available cafés to shuffle! Please add some cafés or unhide them.");
+            alert('No open cafés available to shuffle. Please add cafés, unhide them, or check opening hours.');
             return;
         }
 
@@ -28,9 +29,6 @@ const Randomizer = () => {
         let counter = 0;
         const interval = setInterval(() => {
             counter++;
-            // Show random cafe name flickering
-            const randomPreview = eligibleCafes[Math.floor(Math.random() * eligibleCafes.length)];
-            // In a real implementation we might update a preview state
 
             if (counter > 10) {
                 clearInterval(interval);
@@ -54,6 +52,7 @@ const Randomizer = () => {
 
         setResult(selectedCafe);
         setIsShuffling(false);
+        updateLastVisited(selectedCafe.id);
         addToHistory(selectedCafe.id);
     };
 
@@ -96,7 +95,7 @@ const Randomizer = () => {
                                     ))}
                                 </div>
                                 <a
-                                    href={result.location}
+                                    href={toMapUrl(result.location)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="cafe-location-link"

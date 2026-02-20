@@ -3,21 +3,19 @@ import React from 'react';
 import { MapPin, Plus } from 'lucide-react';
 import { AMENITIES_MAP } from '../utils/amenities';
 import { useCafe } from '../context/CafeContext';
+import { toMapUrl } from '../utils/cafeUtils';
 
 const PublicCafeCard = ({ cafe }) => {
     const { addCafe } = useCafe();
 
     const handleAdd = () => {
         // Create a new cafe object without ID (let context generate it)
-        const { id, image, ...cafeData } = cafe;
+        const { id: _id, image: _image, ...cafeData } = cafe;
         addCafe(cafeData);
         alert('Café added to your list!');
     };
 
-    const isUrl = (t) => /^https?:\/\//i.test(t);
-    const locationUrl = isUrl(cafe.location)
-        ? cafe.location
-        : `https://maps.google.com/?q=${encodeURIComponent(cafe.location)}`;
+    const locationUrl = toMapUrl(cafe.location);
 
     return (
         <div className="cafe-card">

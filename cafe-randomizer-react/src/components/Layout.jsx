@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
@@ -8,15 +8,9 @@ import HowToModal from './HowToModal';
 
 const Layout = () => {
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-    const [isHowToOpen, setIsHowToOpen] = useState(false);
-
-    useEffect(() => {
-        // Check if we should show HowTo on first load
-        const seen = localStorage.getItem('cafe-randomizer-howto-seen');
-        if (!seen) {
-            setIsHowToOpen(true);
-        }
-    }, []);
+    const [isHowToOpen, setIsHowToOpen] = useState(
+        () => !localStorage.getItem('cafe-randomizer-howto-seen')
+    );
 
     return (
         <div className="app-container">

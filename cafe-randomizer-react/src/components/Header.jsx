@@ -4,13 +4,13 @@ import { NavLink, Link } from 'react-router-dom';
 
 const Header = ({ onOpenSettings }) => {
     return (
-        <header class="app-header">
-            <h1 class="app-title">
+        <header className="app-header">
+            <h1 className="app-title">
                 <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
                     Café Randomizer
                 </Link>
             </h1>
-            <div class="header-links">
+            <div className="header-links">
                 <NavLink
                     to="/"
                     className={({ isActive }) => `header-link ${isActive ? 'active' : ''}`}
@@ -31,7 +31,7 @@ const Header = ({ onOpenSettings }) => {
                     All Cafés
                 </NavLink>
                 {/* Settings button trigger - to be connected to context/modal later */}
-                <button class="header-link settings-btn" aria-label="Settings" onClick={() => console.log('Open Settings')}>
+                <button className="header-link settings-btn" aria-label="Settings" onClick={onOpenSettings}>
                     Settings
                 </button>
             </div>

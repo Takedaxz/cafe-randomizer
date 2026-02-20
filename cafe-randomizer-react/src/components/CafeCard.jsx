@@ -3,6 +3,7 @@ import React from 'react';
 import { Star, Eye, EyeOff, Trash2, Edit, MapPin } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 import { AMENITIES_MAP } from '../utils/amenities';
+import { toMapUrl } from '../utils/cafeUtils';
 
 const CafeCard = ({ cafe, onEdit }) => {
   const { toggleFavorite, toggleExcluded, deleteCafe } = useCafe();
@@ -66,7 +67,7 @@ const CafeCard = ({ cafe, onEdit }) => {
 
         {/* Location Link */}
         <a
-          href={cafe.location}
+          href={toMapUrl(cafe.location)}
           target="_blank"
           rel="noopener noreferrer"
           className="cafe-location-link"

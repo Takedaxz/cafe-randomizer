@@ -4,12 +4,11 @@ import { publicCafes } from '../data/publicCafes';
 import PublicCafeCard from '../components/PublicCafeCard';
 import { AMENITIES_MAP } from '../utils/amenities';
 import { Filter } from 'lucide-react';
+import { isCafeOpenNow } from '../utils/cafeUtils';
 
 const AllCafes = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-
-    console.log('AllCafes Rendered. Filter Panel Open:', filterPanelOpen);
 
     const [filters, setFilters] = useState({
         ratings: [],
@@ -25,22 +24,6 @@ const AllCafes = () => {
                 : [...current, value];
             return { ...prev, [type]: updated };
         });
-    };
-
-    const isCafeOpenNow = (openingHours) => {
-        if (!openingHours) return false;
-        const match = openingHours.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
-        if (!match) return false;
-        const now = new Date();
-        const nowMinutes = now.getHours() * 60 + now.getMinutes();
-        const openMinutes = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
-        const closeMinutes = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
-
-        if (openMinutes < closeMinutes) {
-            return nowMinutes >= openMinutes && nowMinutes < closeMinutes;
-        } else {
-            return nowMinutes >= openMinutes || nowMinutes < closeMinutes;
-        }
     };
 
     const filteredCafes = useMemo(() => {
@@ -95,10 +78,7 @@ const AllCafes = () => {
                     />
                     <button
                         className="public-cafe-filter-hamburger"
-                        onClick={() => {
-                            console.log('Filter button clicked. Current state:', filterPanelOpen);
-                            setFilterPanelOpen(!filterPanelOpen);
-                        }}
+                        onClick={() => setFilterPanelOpen(!filterPanelOpen)}
                         style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 1em', cursor: 'pointer' }}
                     >
                         <Filter size={20} />

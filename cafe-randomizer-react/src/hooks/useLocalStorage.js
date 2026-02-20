@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 /**
  * Hook to manage state synchronized with localStorage
