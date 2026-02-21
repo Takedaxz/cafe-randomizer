@@ -13,13 +13,8 @@ const Layout = () => {
     const [isHowToOpen, setIsHowToOpen] = useState(() => {
         const seen = localStorage.getItem(STORAGE_KEY);
         const shouldOpen = !seen;
-        console.log(`[HowToModal] Initial check: seen=${seen}, shouldOpen=${shouldOpen}`);
         return shouldOpen;
     });
-
-    useEffect(() => {
-        console.log('[Layout] Mounted. Current isHowToOpen state:', isHowToOpen);
-    }, [isHowToOpen]);
 
     return (
         <div className="min-h-screen flex flex-col">

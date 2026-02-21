@@ -11,7 +11,6 @@ const HowToModal = ({ isOpen, onClose }) => {
 
     const handleClose = () => {
         if (dontShowAgain) {
-            console.log('[HowToModal] Setting storage key to seen');
             localStorage.setItem(STORAGE_KEY, 'true');
         }
         onClose();
