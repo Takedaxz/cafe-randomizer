@@ -51,7 +51,7 @@ export const publicCafes = [
         rating: 3,
         amenities: ['wifi', 'power', 'toilet', 'quiet', 'ac'],
         image: 'assets/pub5.webp',
-        openingHours: '11:00 - 18:00',
+        openingHours: '10:00 - 18:00',
         latitude: 13.7291,
         longitude: 100.5342
     },
