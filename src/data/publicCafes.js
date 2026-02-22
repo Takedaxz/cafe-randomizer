@@ -596,4 +596,67 @@ export const publicCafes = [
         image: 'assets/pub64.webp',
         openingHours: '07:00 - 21:30'
     },
+    {
+        id: 'pub65',
+        name: 'MmD.Cafe & Bar',
+        location: 'https://maps.app.goo.gl/yeBbbMyMgAnYfaDq7',
+        rating: 3,
+        amenities: ['wifi', 'power', 'toilet', 'ac', 'windows', 'food','music'],
+        image: 'assets/pub65.webp',
+        openingHours: '08:00 - 23:00'
+    },
+    {
+        id: 'pub66',
+        name: 'BARTELS Sathorn',
+        location: 'https://maps.app.goo.gl/sprXjUac7doG8qUq6',
+        rating: 3,
+        amenities: ['wifi', 'power', 'toilet', 'ac', 'windows', 'food'],
+        image: 'assets/pub66.jpg',
+        openingHours: '07:00 - 18:00'
+    },
+    {
+        id: 'pub67',
+        name: 'Luka Sathorn',
+        location: 'https://maps.app.goo.gl/TgKE4Du1kh5dB31C8',
+        rating: 3,
+        amenities: ['wifi', 'power', 'toilet', 'ac', 'windows', 'food'],
+        image: 'assets/pub67.jpg',
+        openingHours: '08:00 - 18:00'
+    },
+    {
+        id: 'pub68',
+        name: 'CHAGEE Mahanakhon Cube',
+        location: 'https://maps.app.goo.gl/HLd8QQHuQuTEKqeK6',
+        rating: 3,
+        amenities: ['wifi', 'power', 'toilet', 'ac', 'windows', 'food'],
+        image: 'assets/pub68.png',
+        openingHours: '10:00 - 21:00'
+    },
+    {
+        id: 'pub69',
+        name: 'CHAGEE One Bangkok',
+        location: 'https://maps.app.goo.gl/myheE1P1dRNzT4y78',
+        rating: 3,
+        amenities: ['wifi', 'power', 'toilet', 'ac', 'windows', 'food'],
+        image: 'assets/pub69.jpg',
+        openingHours: '10:00 - 22:00'
+    },
+        {
+        id: 'pub70',
+        name: 'HOMU',
+        location: 'https://maps.app.goo.gl/W13X8sKGRDzczPQe8',
+        rating: 3,
+        amenities: ['wifi', 'power', 'toilet', 'ac', 'windows', 'food'],
+        image: 'assets/pub70.png',
+        openingHours: '09:00 - 18:00'
+    },
+        {
+        id: 'pub71',
+        name: 'CASA LAPIN x Siri Sathorn',
+        location: 'https://maps.app.goo.gl/kavYXkgcMre7AjSAA',
+        rating: 3,
+        amenities: ['wifi', 'power', 'toilet', 'ac', 'windows', 'food'],
+        image: 'assets/pub72.png',
+        openingHours: '07:00 - 17:00'
+    }
 ];
