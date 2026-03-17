@@ -8,7 +8,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"Manrope"', 'sans-serif'],
+        display: ['"Fraunces"', 'serif'],
       },
       colors: {
         primary: {
@@ -57,13 +58,11 @@ export default {
         input: 'var(--input-bg)',
       },
       boxShadow: {
-        'soft-sm': '0 2px 4px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04)',
-        'soft-md': '0 4px 12px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.04)',
-        'soft-lg': '0 8px 24px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
-        'soft-xl': '0 12px 32px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04)',
-        'glow': '0 0 20px rgba(111, 78, 55, 0.4), 0 0 40px rgba(111, 78, 55, 0.2)',
-        'glow-sm': '0 0 10px rgba(111, 78, 55, 0.3)',
-        'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',
+        'soft-sm': '0 1px 2px rgba(43, 31, 22, 0.05), 0 8px 18px rgba(43, 31, 22, 0.04)',
+        'soft-md': '0 2px 8px rgba(43, 31, 22, 0.06), 0 18px 30px rgba(43, 31, 22, 0.06)',
+        'soft-lg': '0 8px 18px rgba(43, 31, 22, 0.08), 0 24px 44px rgba(43, 31, 22, 0.08)',
+        'soft-xl': '0 12px 24px rgba(43, 31, 22, 0.1), 0 34px 60px rgba(43, 31, 22, 0.1)',
+        paper: '0 14px 40px rgba(76, 52, 36, 0.08)',
       },
       borderRadius: {
         'sm': 'var(--radius-sm)',
@@ -88,7 +87,6 @@ export default {
         'slideIn': 'slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         'slideInUp': 'slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
         'fadeIn': 'fadeIn 0.2s ease',
-        'pulseGlow': 'pulseGlow 2s infinite',
         'float': 'float 6s ease-in-out infinite',
       },
       keyframes: {
@@ -103,10 +101,6 @@ export default {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
-        },
-        pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(111, 78, 55, 0.4), 0 0 40px rgba(111, 78, 55, 0.2)' },
-          '50%': { boxShadow: '0 0 30px rgba(111, 78, 55, 0.6), 0 0 60px rgba(111, 78, 55, 0.3)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },

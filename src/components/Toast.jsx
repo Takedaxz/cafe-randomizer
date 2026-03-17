@@ -57,7 +57,7 @@ const Toast = ({ message, type, onClose }) => {
     };
 
     return (
-        <div className={`flex items-center gap-3 px-4 py-3 rounded-xl border shadow-glass backdrop-blur-md max-w-sm animate-fadeUp ${styles[type]}`} >
+        <div className={`flex max-w-sm items-center gap-3 rounded-2xl border px-4 py-3 shadow-soft-md backdrop-blur-sm animate-fadeUp ${styles[type]}`} >
             <div className={`flex-shrink-0 ${type === 'success' ? 'text-success-600 dark:text-success-300' : type === 'error' ? 'text-error-600 dark:text-error-300' : 'text-info-600 dark:text-info-300'}`}>
                 {icons[type]}
             </div>

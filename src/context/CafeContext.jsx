@@ -2,6 +2,7 @@
 import React, { createContext, useContext, useEffect } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { v4 as uuidv4 } from 'uuid';
+import { publicCafes } from '../data/publicCafes';
 
 const CafeContext = createContext();
 
@@ -30,6 +31,28 @@ export const CafeProvider = ({ children }) => {
         }
     }, [preferences.theme]);
 
+    useEffect(() => {
+        if (!cafes.length) return;
+
+        let hasUpdates = false;
+        const hydratedCafes = cafes.map((cafe) => {
+            if (cafe.image) return cafe;
+
+            const matchedPublicCafe = publicCafes.find(
+                (publicCafe) => publicCafe.name.trim().toLowerCase() === cafe.name.trim().toLowerCase()
+            );
+
+            if (!matchedPublicCafe?.image) return cafe;
+
+            hasUpdates = true;
+            return { ...cafe, image: matchedPublicCafe.image };
+        });
+
+        if (hasUpdates) {
+            setCafes(hydratedCafes);
+        }
+    }, [cafes, setCafes]);
+
     // --- Theme Actions ---
     const toggleTheme = () => {
         setPreferences(prev => ({
@@ -55,6 +78,7 @@ export const CafeProvider = ({ children }) => {
             location: cafeData.location.trim(),
             rating: parseInt(cafeData.rating) || 5,
             amenities: Array.isArray(cafeData.amenities) ? cafeData.amenities : [],
+            image: cafeData.image ? cafeData.image.trim() : '',
             isFavorite: false,
             isExcluded: false,
             dateAdded: new Date().toISOString(),

@@ -1,4 +1,3 @@
-
 import React, { useState, useMemo } from 'react';
 import { publicCafes } from '../data/publicCafes';
 import PublicCafeCard from '../components/PublicCafeCard';
@@ -13,7 +12,7 @@ const AllCafes = () => {
     const [filters, setFilters] = useState({
         ratings: [],
         amenities: [],
-        openings: [] // 'open', '24h'
+        openings: []
     });
 
     const handleFilterChange = (type, value) => {
@@ -28,24 +27,20 @@ const AllCafes = () => {
 
     const filteredCafes = useMemo(() => {
         return publicCafes.filter(cafe => {
-            // Search
             const searchLower = searchTerm.toLowerCase();
             const matchesSearch = cafe.name.toLowerCase().includes(searchLower);
 
             if (!matchesSearch) return false;
 
-            // Rating
             if (filters.ratings.length > 0 && !filters.ratings.includes(String(cafe.rating))) {
                 return false;
             }
 
-            // Amenities
             if (filters.amenities.length > 0) {
                 const hasAllAmenities = filters.amenities.every(a => cafe.amenities && cafe.amenities.includes(a));
                 if (!hasAllAmenities) return false;
             }
 
-            // Opening
             if (filters.openings.length > 0) {
                 let matchesOpening = false;
                 if (filters.openings.includes('open') && isCafeOpenNow(cafe.openingHours)) matchesOpening = true;
@@ -59,25 +54,24 @@ const AllCafes = () => {
     }, [searchTerm, filters]);
 
     return (
-        <div className="w-full max-w-[1200px] mx-auto px-6 sm:px-8 py-12 relative min-h-[80vh]">
-            <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-primary-500/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
-
-            <div className="text-center mb-12 relative z-10 animate-slideInUp">
-                <h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-text-primary drop-shadow-sm">
-                    Discover Public Cafés
+        <div className="mx-auto min-h-[80vh] w-full max-w-[1200px] px-6 py-8 sm:px-8">
+            <div className="mb-12 animate-slideInUp">
+                <div className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-text-muted">City archive</div>
+                <h2 className="mt-4 max-w-[10ch] font-display text-5xl leading-[0.96] text-text-primary md:text-6xl">
+                    Browse the wider cafe list without the clutter.
                 </h2>
-                <p className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
-                    Browse all Bangkok cafés curated by Café Randomizer. Add cafés to your personal list with a single click!
+                <p className="mt-5 max-w-2xl text-lg leading-8 text-text-secondary">
+                    Search, filter, and pull promising Bangkok spots into your own shortlist when they look worth trying.
                 </p>
             </div>
 
-            <section className="relative z-10">
-                <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
+            <section>
+                <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                     <div className="relative w-full max-w-[500px]">
                         <input
                             type="text"
                             className="w-full h-[54px] pl-12 pr-4 rounded-full border border-border bg-input transition-all duration-300 outline-none text-text-primary text-lg focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 shadow-soft-sm"
-                            placeholder="Search cafés by name..."
+                            placeholder="Search cafes by name..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -86,7 +80,7 @@ const AllCafes = () => {
                         </div>
                     </div>
                     <button
-                        className={`h-[54px] px-8 rounded-full font-bold flex items-center gap-2 transition-all duration-300 border shadow-soft-sm hover:-translate-y-1 ${filterPanelOpen ? 'bg-primary-500 text-white border-primary-500 shadow-glow' : 'bg-input text-text-primary border-border hover:border-primary-300 hover:text-primary-500'}`}
+                        className={`h-[54px] px-8 rounded-full font-bold flex items-center gap-2 transition-all duration-300 border shadow-soft-sm ${filterPanelOpen ? 'bg-primary-500 text-white border-primary-500' : 'bg-input text-text-primary border-border hover:border-primary-300 hover:text-primary-500'}`}
                         onClick={() => setFilterPanelOpen(!filterPanelOpen)}
                         aria-label="Toggle filters"
                         title="Filter Cafés"
@@ -97,13 +91,10 @@ const AllCafes = () => {
                 </div>
 
                 {filterPanelOpen && (
-                    <div className="max-w-[700px] mx-auto mb-10 p-8 md:p-10 bg-card border border-border rounded-3xl shadow-soft-xl animate-fadeIn relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-40 h-40 bg-primary-500/10 rounded-full blur-[50px] -translate-y-1/2 translate-x-1/2 z-0"></div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 relative z-10">
-                            {/* Rating */}
+                    <div className="mb-10 rounded-[32px] border border-border bg-card/80 p-8 shadow-soft-md backdrop-blur-sm animate-fadeIn">
+                        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
                             <div className="flex flex-col gap-4">
-                                <h4 className="text-xs font-extrabold text-text-secondary uppercase tracking-widest m-0 flex items-center gap-2">
+                                <h4 className="m-0 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-text-secondary">
                                     <span className="w-2 h-2 rounded-full bg-warning-500"></span> Minimum Rating
                                 </h4>
                                 <div className="flex flex-col gap-3">
@@ -118,8 +109,8 @@ const AllCafes = () => {
                                                 checked={filters.ratings.includes(String(r))}
                                                 onChange={() => handleFilterChange('ratings', String(r))}
                                             />
-                                            <span className="text-warning-500 flex gap-1 items-center filter drop-shadow-sm">
-                                                <span className="font-bold text-lg">{r}</span> <span className="text-xl leading-none -mt-1">★</span>
+                                            <span className="flex items-center gap-1 text-warning-500">
+                                                <span className="text-lg font-bold">{r}</span> <span className="text-xl leading-none -mt-1">★</span>
                                             </span>
                                         </label>
                                     ))}
@@ -127,9 +118,8 @@ const AllCafes = () => {
                             </div>
 
                             <div className="flex flex-col gap-8">
-                                {/* Opening Time */}
                                 <div className="flex flex-col gap-4">
-                                    <h4 className="text-xs font-extrabold text-text-secondary uppercase tracking-widest m-0 flex items-center gap-2">
+                                    <h4 className="m-0 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-text-secondary">
                                         <span className="w-2 h-2 rounded-full bg-success-500"></span> Status
                                     </h4>
                                     <div className="flex flex-col gap-3">
@@ -143,7 +133,7 @@ const AllCafes = () => {
                                                 checked={filters.openings.includes('open')}
                                                 onChange={() => handleFilterChange('openings', 'open')}
                                             />
-                                            <span className="text-text-primary font-bold group-hover:text-primary-500 transition-colors">Open Now</span>
+                                            <span className="font-bold text-text-primary group-hover:text-primary-500 transition-colors">Open Now</span>
                                         </label>
                                         <label className="flex items-center gap-3 cursor-pointer group w-fit">
                                             <div className={`w-5 h-5 rounded flex items-center justify-center border transition-all duration-200 ${filters.openings.includes('24h') ? 'bg-primary-500 border-primary-500 text-white' : 'bg-bg-secondary border-border text-transparent group-hover:border-primary-400'}`}>
@@ -155,19 +145,18 @@ const AllCafes = () => {
                                                 checked={filters.openings.includes('24h')}
                                                 onChange={() => handleFilterChange('openings', '24h')}
                                             />
-                                            <span className="text-text-primary font-bold group-hover:text-primary-500 transition-colors">Open 24 Hours</span>
+                                            <span className="font-bold text-text-primary group-hover:text-primary-500 transition-colors">Open 24 Hours</span>
                                         </label>
                                     </div>
                                 </div>
 
-                                {/* Amenities */}
                                 <div className="flex flex-col gap-4">
-                                    <h4 className="text-xs font-extrabold text-text-secondary uppercase tracking-widest m-0 flex items-center gap-2">
+                                    <h4 className="m-0 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-text-secondary">
                                         <span className="w-2 h-2 rounded-full bg-info-500"></span> Amenities
                                     </h4>
                                     <div className="flex flex-wrap gap-2">
                                         {Object.entries(AMENITIES_MAP).map(([key, { label, icon }]) => (
-                                            <label key={key} className={`flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer transition-all duration-200 ${filters.amenities.includes(key) ? 'bg-primary-100 border-primary-500 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300 shadow-glow-sm' : 'bg-bg-secondary border-border text-text-secondary hover:border-primary-300 hover:text-text-primary hover:-translate-y-0.5 shadow-sm'}`}>
+                                            <label key={key} className={`flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer transition-all duration-200 ${filters.amenities.includes(key) ? 'bg-primary-100 border-primary-500 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300' : 'bg-bg-secondary border-border text-text-secondary hover:border-primary-300 hover:text-text-primary hover:-translate-y-0.5 shadow-sm'}`}>
                                                 <input
                                                     type="checkbox"
                                                     className="hidden"
@@ -185,7 +174,7 @@ const AllCafes = () => {
                     </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {filteredCafes.map(cafe => (
                         <PublicCafeCard key={cafe.id} cafe={cafe} />
                     ))}

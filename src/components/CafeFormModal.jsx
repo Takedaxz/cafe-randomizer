@@ -92,13 +92,13 @@ const CafeFormModal = ({ isOpen, onClose, cafeToEdit }) => {
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 w-full h-full bg-black/50 z-[1000] flex items-center justify-center p-4 backdrop-blur-[2px] animate-fadeIn" onClick={onClose}>
+    <div className="fixed inset-0 w-full h-full bg-black/50 z-[1000] flex items-center justify-center p-4 backdrop-blur-[3px] animate-fadeIn" onClick={onClose}>
       <div
-        className="bg-modal rounded-xl shadow-xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto animate-slideIn relative z-[1001] transition-all duration-150"
+        className="bg-modal rounded-[28px] shadow-soft-xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto animate-slideIn relative z-[1001] transition-all duration-150 border border-border"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-6 border-b border-border flex justify-between items-center transition-colors duration-150">
-          <h3 className="text-xl font-semibold text-text-primary m-0 transition-colors duration-150">{cafeToEdit ? 'Edit Café' : 'Add New Café'}</h3>
+          <h3 className="m-0 font-display text-2xl text-text-primary transition-colors duration-150">{cafeToEdit ? 'Edit Cafe' : 'Add New Cafe'}</h3>
           <button className="bg-transparent border-none text-2xl text-text-secondary cursor-pointer p-1 rounded-sm transition-all duration-150 hover:bg-button-hover hover:text-text-primary" onClick={onClose} aria-label="Close">
             <X size={20} />
           </button>
@@ -128,7 +128,7 @@ const CafeFormModal = ({ isOpen, onClose, cafeToEdit }) => {
               className="w-full p-3 border border-border rounded-md text-base bg-input text-text-primary transition-colors duration-150 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10"
             />
             <small className="block text-xs text-text-muted mt-1 leading-relaxed">
-              💡 You can enter an address or paste a direct link to maps
+              You can enter an address or paste a direct link to maps.
             </small>
           </div>
           <div className="mb-4">
@@ -174,7 +174,7 @@ const CafeFormModal = ({ isOpen, onClose, cafeToEdit }) => {
             <label className="block font-medium text-text-primary mb-2 transition-colors duration-150">Amenities</label>
             <div className="flex flex-wrap gap-3 mt-1">
               {Object.entries(AMENITIES_MAP).map(([key, { label, icon }]) => (
-                <label key={key} className="relative flex items-center bg-[#f5f5f5] dark:bg-[#3a3a3a] border-2 border-[#e0e0e0] dark:border-transparent rounded-full py-1.5 px-4 cursor-pointer transition-all duration-200 select-none text-inherit hover:bg-[#e0e0e0] dark:hover:bg-[#4a4a4a] hover:border-[#bdbdbd] has-[:checked]:bg-[#fff3e0] dark:has-[:checked]:bg-[#ff9800]/20 has-[:checked]:border-[#ff9800] has-[:checked]:text-[#ff9800] dark:shadow-[2px_2px_6px_#181a1f,-2px_-2px_6px_#2e323a]">
+                <label key={key} className="relative flex items-center rounded-full border border-border bg-bg-secondary py-1.5 px-4 cursor-pointer transition-all duration-200 select-none text-inherit hover:border-primary-300 hover:bg-button-hover has-[:checked]:bg-primary-100 dark:has-[:checked]:bg-primary-900/20 has-[:checked]:border-primary-500 has-[:checked]:text-primary-600">
                   <input
                     type="checkbox"
                     checked={formData.amenities.includes(key)}

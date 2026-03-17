@@ -5,37 +5,27 @@
 html {
   font-size: 14.4px;
   scroll-behavior: smooth;
+  overscroll-behavior-y: none;
 }
 
-/* Café Randomizer Design System */
-/* Based on Creative Phase: Minimalist Card-Based Design */
-
-/* ===== CSS CUSTOM PROPERTIES ===== */
 :root {
-  /* Color Palette */
-  --primary-50: #FAF7F5;
-  --primary-100: #F1E8E2;
-  --primary-200: #DBCAC0;
-  --primary-300: #BAA396;
-  --primary-500: #6F4E37;
-  --primary-600: #5D4037;
-  --primary-900: #3E2723;
-
-  /* Neutral Colors */
-  --neutral-50: #fafafa;
-  --neutral-100: #f5f5f5;
-  --neutral-200: #e5e5e5;
-  --neutral-500: #737373;
-  --neutral-700: #404040;
-  --neutral-900: #171717;
-
-  /* Semantic Colors */
+  --primary-50: #fbf3ed;
+  --primary-100: #f2e4d8;
+  --primary-200: #e2c6ad;
+  --primary-300: #c99f78;
+  --primary-500: #8c5a3c;
+  --primary-600: #72462c;
+  --primary-900: #372117;
+  --neutral-50: #f6f0e8;
+  --neutral-100: #ece1d4;
+  --neutral-200: #dbcab7;
+  --neutral-500: #7d6a5b;
+  --neutral-700: #524338;
+  --neutral-900: #201713;
   --success-500: #10b981;
   --warning-500: #f59e0b;
   --error-500: #ef4444;
   --info-500: #3b82f6;
-
-  /* Typography */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -43,8 +33,6 @@ html {
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
-
-  /* Spacing Scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -53,65 +41,78 @@ html {
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
-
-  /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-
-  /* Border Radius */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-
-  /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.2s ease;
   --transition-slow: 0.3s ease;
 }
 
-/* ===== THEME VARIABLES ===== */
 :root {
-  /* Light theme (default) */
-  --bg-primary: #ffffff;
-  --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
-  --bg-secondary: #f8f9fa;
-  --bg-tertiary: #e9ecef;
-  --text-primary: #212529;
-  --text-secondary: #6c757d;
-  --text-muted: #adb5bd;
-  --border-color: #dee2e6;
-  --shadow-color: rgba(0, 0, 0, 0.1);
-  --card-bg: #ffffff;
-  --modal-bg: #ffffff;
-  --input-bg: #ffffff;
-  --button-hover: #f8f9fa;
+  --bg-primary: #f6efe6;
+  --bg-gradient: linear-gradient(180deg, #faf5ee 0%, #f4ebdf 55%, #efe3d4 100%);
+  --bg-secondary: #fcf8f2;
+  --bg-tertiary: #f0e2d1;
+  --text-primary: #261b15;
+  --text-secondary: #6f5b4d;
+  --text-muted: #9c8778;
+  --border-color: rgba(96, 67, 47, 0.16);
+  --shadow-color: rgba(53, 34, 19, 0.08);
+  --card-bg: rgba(252, 248, 242, 0.88);
+  --modal-bg: #fcf8f2;
+  --input-bg: rgba(255, 252, 248, 0.92);
+  --button-hover: #efe3d6;
 }
 
 [data-theme="dark"] {
-  /* Dark theme */
-  --bg-primary: #1a1a1a;
-  --bg-gradient: linear-gradient(to bottom right, #171717 0%, #262626 50%, #404040 100%);
-  --bg-secondary: #2a2a2a;
-  --bg-tertiary: #3a3a3a;
-  --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
-  --text-muted: #808080;
-  --border-color: #404040;
-  --shadow-color: rgba(0, 0, 0, 0.3);
-  --card-bg: #2a2a2a;
-  --modal-bg: #2a2a2a;
-  --input-bg: #3a3a3a;
-  --button-hover: #3a3a3a;
+  --bg-primary: #191412;
+  --bg-gradient: linear-gradient(180deg, #1d1714 0%, #181310 55%, #140f0d 100%);
+  --bg-secondary: #231c18;
+  --bg-tertiary: #2e2520;
+  --text-primary: #f5ebe0;
+  --text-secondary: #c4b3a4;
+  --text-muted: #8f7a6c;
+  --border-color: rgba(227, 205, 186, 0.12);
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  --card-bg: rgba(35, 28, 24, 0.9);
+  --modal-bg: #231c18;
+  --input-bg: rgba(40, 32, 27, 0.96);
+  --button-hover: #302722;
 }
 
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
   body {
+    margin: 0;
     background-color: var(--bg-primary);
+    background-image: var(--bg-gradient);
     color: var(--text-primary);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
+    font-family: "Manrope", sans-serif;
+    overscroll-behavior-y: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast), background-image var(--transition-fast);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: rgba(140, 90, 60, 0.18);
   }
 
   button:focus-visible,
@@ -123,8 +124,6 @@ html {
     border-color: var(--primary-500);
   }
 }
-
-/* ===== TOAST NOTIFICATIONS ===== */
 .toast-container {
   position: fixed;
   bottom: 2rem;
