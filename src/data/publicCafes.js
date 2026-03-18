@@ -373,7 +373,7 @@ export const publicCafes = [
     },
     {
         id: 'pub40',
-        name: 'NAIXUE Tea & Bakery Central World',
+        name: 'NAISNOW Tea & Bakery Central World',
         location: 'https://maps.app.goo.gl/qP5KtHs55Yp7AvMXA',
         rating: 3,
         amenities: ['wifi', 'power', 'toilet', 'ac'],
